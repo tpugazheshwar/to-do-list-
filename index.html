@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLITE - Luxury Task Manager</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">É</div>
+                <div>
+                    <h2>ÉLITE</h2>
+                    <p>THE ART OF GETTING THINGS DONE</p>
+                </div>
+            </div>
+
+            <button id="themeButton" class="theme-button">☼</button>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <div>
+                <p class="subtitle">YOUR PERSONAL COMMAND CENTER</p>
+                <h1>Make every day<br><span>count.</span></h1>
+                <p class="description">
+                    Organize your priorities and make every moment productive.
+                </p>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>DAILY COMPLETION</span>
+                    <strong id="progressText">0%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Statistics -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <p>TOTAL TASKS</p>
+                <h2 id="totalTasks">0</h2>
+                <small>Everything on your list</small>
+            </div>
+
+            <div class="stat-card completed-card">
+                <p>COMPLETED</p>
+                <h2 id="completedTasks">0</h2>
+                <small>Tasks successfully finished</small>
+            </div>
+
+            <div class="stat-card pending-card">
+                <p>REMAINING</p>
+                <h2 id="pendingTasks">0</h2>
+                <small>Tasks waiting for you</small>
+            </div>
+
+        </section>
+
+        <!-- Main Task Section -->
+        <main class="task-container">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Create a new task</h3>
+                    <p>Give your next priority a place to happen.</p>
+                </div>
+                <span class="star">✦</span>
+            </div>
+
+            <!-- Add Task Form -->
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What needs your attention?"
+                    maxlength="100"
+                    required
+                >
+
+                <select id="priorityInput">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="dateInput">
+
+                <button type="submit" class="add-button">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <!-- Filter and Search -->
+            <div class="task-controls">
+
+                <div class="filters">
+                    <button class="filter active" data-filter="all">
+                        All <span id="allCount">0</span>
+                    </button>
+
+                    <button class="filter" data-filter="pending">
+                        Pending <span id="pendingCount">0</span>
+                    </button>
+
+                    <button class="filter" data-filter="completed">
+                        Completed <span id="completedCount">0</span>
+                    </button>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+            </div>
+
+            <!-- Tasks will appear here -->
+            <div id="taskList" class="task-list"></div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>✦ Your tasks are saved automatically on this device.</p>
+            <p>DESIGNED FOR FOCUS · BUILT FOR MOMENTUM</p>
+        </footer>
+
+    </div>
+
+    <!-- Edit Task Popup -->
+    <div class="modal" id="editModal">
+
+        <div class="modal-content">
+
+            <h2>Edit Your Task</h2>
+
+            <input type="text" id="editTaskInput" maxlength="100">
+
+            <select id="editPriority">
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+
+            <input type="date" id="editDate">
+
+            <div class="modal-buttons">
+                <button id="cancelButton">Cancel</button>
+                <button id="saveButton">Save Changes</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
